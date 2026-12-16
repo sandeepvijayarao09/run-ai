@@ -22696,6 +22696,18 @@ components:
           minimum: 0
           nullable: true
           type: integer
+    ScaleWindowField:
+      properties:
+        scaleWindowSeconds:
+          description: The time window (in seconds) over which the autoscaler averages
+            the metric before it scales. A longer window smooths out bursty traffic.
+            Must be between 6 and 3600. Applies to the throughput and concurrency
+            metrics.
+          format: int32
+          maximum: 3600
+          minimum: 6
+          nullable: true
+          type: integer
     InitializationTimeoutField:
       properties:
         initializationTimeoutSeconds:
@@ -22718,6 +22730,7 @@ components:
       - $ref: '#/components/schemas/ConcurrencyHardLimitField'
       - $ref: '#/components/schemas/ScaleToZeroRetentionField'
       - $ref: '#/components/schemas/ScaleDownDelayField'
+      - $ref: '#/components/schemas/ScaleWindowField'
       - $ref: '#/components/schemas/InitializationTimeoutField'
       nullable: true
       type: object
@@ -23225,6 +23238,7 @@ components:
           minReplicas: 0
           activationReplicas: 1
           scaleDownDelaySeconds: 1492
+          scaleWindowSeconds: 2660
           initializationTimeoutSeconds: 1
           thresholdMetric: http_requests_total
           concurrencyHardLimit: 0
@@ -23658,6 +23672,7 @@ components:
             minReplicas: 0
             activationReplicas: 1
             scaleDownDelaySeconds: 1492
+            scaleWindowSeconds: 2660
             initializationTimeoutSeconds: 1
             thresholdMetric: http_requests_total
             concurrencyHardLimit: 0
@@ -24075,6 +24090,7 @@ components:
               minReplicas: 0
               activationReplicas: 1
               scaleDownDelaySeconds: 1492
+              scaleWindowSeconds: 2660
               initializationTimeoutSeconds: 1
               thresholdMetric: http_requests_total
               concurrencyHardLimit: 0
@@ -24496,6 +24512,7 @@ components:
                 minReplicas: 0
                 activationReplicas: 1
                 scaleDownDelaySeconds: 1492
+                scaleWindowSeconds: 2660
                 initializationTimeoutSeconds: 1
                 thresholdMetric: http_requests_total
                 concurrencyHardLimit: 0
@@ -24868,6 +24885,7 @@ components:
             minReplicas: 0
             activationReplicas: 1
             scaleDownDelaySeconds: 1492
+            scaleWindowSeconds: 2660
             initializationTimeoutSeconds: 1
             thresholdMetric: http_requests_total
             concurrencyHardLimit: 0
@@ -25504,6 +25522,7 @@ components:
                   minReplicas: 0
                   activationReplicas: 1
                   scaleDownDelaySeconds: 1492
+                  scaleWindowSeconds: 2660
                   initializationTimeoutSeconds: 1
                   thresholdMetric: http_requests_total
                   concurrencyHardLimit: 0
@@ -25876,6 +25895,7 @@ components:
               minReplicas: 0
               activationReplicas: 1
               scaleDownDelaySeconds: 1492
+              scaleWindowSeconds: 2660
               initializationTimeoutSeconds: 1
               thresholdMetric: http_requests_total
               concurrencyHardLimit: 0
@@ -26363,6 +26383,7 @@ components:
                     minReplicas: 0
                     activationReplicas: 1
                     scaleDownDelaySeconds: 1492
+                    scaleWindowSeconds: 2660
                     initializationTimeoutSeconds: 1
                     thresholdMetric: http_requests_total
                     concurrencyHardLimit: 0
@@ -26735,6 +26756,7 @@ components:
                 minReplicas: 0
                 activationReplicas: 1
                 scaleDownDelaySeconds: 1492
+                scaleWindowSeconds: 2660
                 initializationTimeoutSeconds: 1
                 thresholdMetric: http_requests_total
                 concurrencyHardLimit: 0
@@ -27205,6 +27227,7 @@ components:
                     minReplicas: 0
                     activationReplicas: 1
                     scaleDownDelaySeconds: 1492
+                    scaleWindowSeconds: 2660
                     initializationTimeoutSeconds: 1
                     thresholdMetric: http_requests_total
                     concurrencyHardLimit: 0
@@ -27577,6 +27600,7 @@ components:
                 minReplicas: 0
                 activationReplicas: 1
                 scaleDownDelaySeconds: 1492
+                scaleWindowSeconds: 2660
                 initializationTimeoutSeconds: 1
                 thresholdMetric: http_requests_total
                 concurrencyHardLimit: 0
@@ -28060,6 +28084,7 @@ components:
                   minReplicas: 0
                   activationReplicas: 1
                   scaleDownDelaySeconds: 1492
+                  scaleWindowSeconds: 2660
                   initializationTimeoutSeconds: 1
                   thresholdMetric: http_requests_total
                   concurrencyHardLimit: 0
@@ -28432,6 +28457,7 @@ components:
               minReplicas: 0
               activationReplicas: 1
               scaleDownDelaySeconds: 1492
+              scaleWindowSeconds: 2660
               initializationTimeoutSeconds: 1
               thresholdMetric: http_requests_total
               concurrencyHardLimit: 0
@@ -28919,6 +28945,7 @@ components:
                     minReplicas: 0
                     activationReplicas: 1
                     scaleDownDelaySeconds: 1492
+                    scaleWindowSeconds: 2660
                     initializationTimeoutSeconds: 1
                     thresholdMetric: http_requests_total
                     concurrencyHardLimit: 0
@@ -29291,6 +29318,7 @@ components:
                 minReplicas: 0
                 activationReplicas: 1
                 scaleDownDelaySeconds: 1492
+                scaleWindowSeconds: 2660
                 initializationTimeoutSeconds: 1
                 thresholdMetric: http_requests_total
                 concurrencyHardLimit: 0
@@ -29761,6 +29789,7 @@ components:
                     minReplicas: 0
                     activationReplicas: 1
                     scaleDownDelaySeconds: 1492
+                    scaleWindowSeconds: 2660
                     initializationTimeoutSeconds: 1
                     thresholdMetric: http_requests_total
                     concurrencyHardLimit: 0
@@ -30133,6 +30162,7 @@ components:
                 minReplicas: 0
                 activationReplicas: 1
                 scaleDownDelaySeconds: 1492
+                scaleWindowSeconds: 2660
                 initializationTimeoutSeconds: 1
                 thresholdMetric: http_requests_total
                 concurrencyHardLimit: 0
@@ -31868,6 +31898,7 @@ components:
         minReplicas: 0
         activationReplicas: 1
         scaleDownDelaySeconds: 3348
+        scaleWindowSeconds: 1305
         metricThreshold: 2
         metric: http_requests_total
         initializationTimeoutSeconds: 1
@@ -33022,6 +33053,7 @@ components:
           minReplicas: 0
           activationReplicas: 1
           scaleDownDelaySeconds: 3348
+          scaleWindowSeconds: 1305
           metricThreshold: 2
           metric: http_requests_total
           initializationTimeoutSeconds: 1
@@ -35272,6 +35304,7 @@ components:
             minReplicas: 0
             activationReplicas: 1
             scaleDownDelaySeconds: 3348
+            scaleWindowSeconds: 1305
             metricThreshold: 2
             metric: http_requests_total
             initializationTimeoutSeconds: 1
@@ -37057,6 +37090,7 @@ components:
         minReplicas: 0
         activationReplicas: 1
         scaleDownDelaySeconds: 1492
+        scaleWindowSeconds: 2660
         initializationTimeoutSeconds: 1
         thresholdMetric: http_requests_total
         concurrencyHardLimit: 0

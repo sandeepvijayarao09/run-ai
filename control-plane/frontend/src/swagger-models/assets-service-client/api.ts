@@ -1377,6 +1377,12 @@ export interface AutoScaling {
      */
     'scaleDownDelaySeconds'?: number | null;
     /**
+     * The time window (in seconds) over which the autoscaler averages the metric before it scales. A longer window smooths out bursty traffic. Must be between 6 and 3600. Applies to the throughput and concurrency metrics.
+     * @type {number}
+     * @memberof AutoScaling
+     */
+    'scaleWindowSeconds'?: number | null;
+    /**
      * Use `servingConfiguration.initializationTimeoutSeconds` instead.  If this field is set, it will be ignored and the value under `servingConfiguration` will be used. The maximum amount of time (in seconds) to wait for the container to become ready.
      * @type {number}
      * @memberof AutoScaling
@@ -1450,6 +1456,12 @@ export interface AutoScalingCommonFields {
      * @memberof AutoScalingCommonFields
      */
     'scaleDownDelaySeconds'?: number | null;
+    /**
+     * The time window (in seconds) over which the autoscaler averages the metric before it scales. A longer window smooths out bursty traffic. Must be between 6 and 3600. Applies to the throughput and concurrency metrics.
+     * @type {number}
+     * @memberof AutoScalingCommonFields
+     */
+    'scaleWindowSeconds'?: number | null;
     /**
      * Use `servingConfiguration.initializationTimeoutSeconds` instead.  If this field is set, it will be ignored and the value under `servingConfiguration` will be used. The maximum amount of time (in seconds) to wait for the container to become ready.
      * @type {number}
@@ -9451,6 +9463,19 @@ export interface ScaleToZeroRetentionField {
     'scaleToZeroRetentionSeconds'?: number | null;
 }
 /**
+ * 
+ * @export
+ * @interface ScaleWindowField
+ */
+export interface ScaleWindowField {
+    /**
+     * The time window (in seconds) over which the autoscaler averages the metric before it scales. A longer window smooths out bursty traffic. Must be between 6 and 3600. Applies to the throughput and concurrency metrics.
+     * @type {number}
+     * @memberof ScaleWindowField
+     */
+    'scaleWindowSeconds'?: number | null;
+}
+/**
  * The scope in which an asset can be used. The highest scope, system, is intended for internal purposes only.
  * @export
  * @enum {string}
@@ -9907,6 +9932,12 @@ export interface SpecificRunAutoScalingAutoScaling {
      * @memberof SpecificRunAutoScalingAutoScaling
      */
     'scaleDownDelaySeconds'?: number | null;
+    /**
+     * The time window (in seconds) over which the autoscaler averages the metric before it scales. A longer window smooths out bursty traffic. Must be between 6 and 3600. Applies to the throughput and concurrency metrics.
+     * @type {number}
+     * @memberof SpecificRunAutoScalingAutoScaling
+     */
+    'scaleWindowSeconds'?: number | null;
     /**
      * Use `servingConfiguration.initializationTimeoutSeconds` instead.  If this field is set, it will be ignored and the value under `servingConfiguration` will be used. The maximum amount of time (in seconds) to wait for the container to become ready.
      * @type {number}

@@ -11437,6 +11437,18 @@
           }
         }
       },
+      "ScaleWindowField": {
+        "properties": {
+          "scaleWindowSeconds": {
+            "description": "The time window (in seconds) over which the autoscaler averages the metric before it scales. A longer window smooths out bursty traffic. Must be between 6 and 3600. Applies to the throughput and concurrency metrics.",
+            "type": "integer",
+            "format": "int32",
+            "minimum": 6,
+            "maximum": 3600,
+            "nullable": true
+          }
+        }
+      },
       "InitializationTimeoutField": {
         "properties": {
           "initializationTimeoutSeconds": {
@@ -11474,6 +11486,9 @@
           },
           {
             "$ref": "#/components/schemas/ScaleDownDelayField"
+          },
+          {
+            "$ref": "#/components/schemas/ScaleWindowField"
           },
           {
             "$ref": "#/components/schemas/InitializationTimeoutField"
