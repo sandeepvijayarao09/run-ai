@@ -248,6 +248,7 @@ var _ = Describe("vLLM metrics", func() {
 			"VLLM_NUM_REQUESTS_WAITING":                     "num_requests_waiting",
 			"VLLM_REQUEST_SUCCESS":                          "request_success_per_second",
 			"VLLM_REQUEST_SUCCESS_RATE":                     "request_success_rate",
+			"VLLM_REQUEST_FAILURE_RATE":                     "request_failure_rate",
 			"VLLM_KV_CACHE_USAGE_PERC":                      "kv_cache_usage_perc",
 			"VLLM_PROMPT_TOKENS_PER_SECOND":                 "prompt_tokens_per_second",
 			"VLLM_GENERATION_TOKENS_PER_SECOND":             "generation_tokens_per_second",

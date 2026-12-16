@@ -55,6 +55,7 @@ const (
 	WORKLOADMETRICTYPE_VLLM_NUM_REQUESTS_WAITING                      WorkloadMetricType = "VLLM_NUM_REQUESTS_WAITING"
 	WORKLOADMETRICTYPE_VLLM_REQUEST_SUCCESS                           WorkloadMetricType = "VLLM_REQUEST_SUCCESS"
 	WORKLOADMETRICTYPE_VLLM_REQUEST_SUCCESS_RATE                      WorkloadMetricType = "VLLM_REQUEST_SUCCESS_RATE"
+	WORKLOADMETRICTYPE_VLLM_REQUEST_FAILURE_RATE                      WorkloadMetricType = "VLLM_REQUEST_FAILURE_RATE"
 	WORKLOADMETRICTYPE_VLLM_KV_CACHE_USAGE_PERC                       WorkloadMetricType = "VLLM_KV_CACHE_USAGE_PERC"
 	WORKLOADMETRICTYPE_VLLM_PROMPT_TOKENS_PER_SECOND                  WorkloadMetricType = "VLLM_PROMPT_TOKENS_PER_SECOND"
 	WORKLOADMETRICTYPE_VLLM_GENERATION_TOKENS_PER_SECOND              WorkloadMetricType = "VLLM_GENERATION_TOKENS_PER_SECOND"
@@ -105,6 +106,7 @@ var AllowedWorkloadMetricTypeEnumValues = []WorkloadMetricType{
 	"VLLM_NUM_REQUESTS_WAITING",
 	"VLLM_REQUEST_SUCCESS",
 	"VLLM_REQUEST_SUCCESS_RATE",
+	"VLLM_REQUEST_FAILURE_RATE",
 	"VLLM_KV_CACHE_USAGE_PERC",
 	"VLLM_PROMPT_TOKENS_PER_SECOND",
 	"VLLM_GENERATION_TOKENS_PER_SECOND",
@@ -155,6 +157,7 @@ var validWorkloadMetricTypeEnumValues = map[WorkloadMetricType]struct{}{
 	"VLLM_NUM_REQUESTS_WAITING":                      {},
 	"VLLM_REQUEST_SUCCESS":                           {},
 	"VLLM_REQUEST_SUCCESS_RATE":                      {},
+	"VLLM_REQUEST_FAILURE_RATE":                      {},
 	"VLLM_KV_CACHE_USAGE_PERC":                       {},
 	"VLLM_PROMPT_TOKENS_PER_SECOND":                  {},
 	"VLLM_GENERATION_TOKENS_PER_SECOND":              {},
