@@ -31883,6 +31883,8 @@ components:
       example:
         requestTimeoutSeconds: 1
         initializationTimeoutSeconds: 1
+        responseStartTimeoutSeconds: 1
+        idleTimeoutSeconds: 1
       nullable: true
       properties:
         initializationTimeoutSeconds:
@@ -31897,6 +31899,21 @@ components:
           description: "The maximum time (in seconds) allowed to process an end-user\
             \ request. If no response is returned within this time, the request will\
             \ be ignored.Supported from Cluster version 2.22"
+          format: int32
+          minimum: 1
+          nullable: true
+          type: integer
+        responseStartTimeoutSeconds:
+          description: The maximum time (in seconds) to wait for the first byte of
+            a response after a request is received. Must not be larger than requestTimeoutSeconds.
+          format: int32
+          minimum: 1
+          nullable: true
+          type: integer
+        idleTimeoutSeconds:
+          description: "The maximum time (in seconds) a response may go without sending\
+            \ any bytes, for example between chunks of a streamed response. Must not\
+            \ be larger than requestTimeoutSeconds."
           format: int32
           minimum: 1
           nullable: true
@@ -32736,6 +32753,8 @@ components:
         servingConfiguration:
           requestTimeoutSeconds: 1
           initializationTimeoutSeconds: 1
+          responseStartTimeoutSeconds: 1
+          idleTimeoutSeconds: 1
         tolerations:
         - seconds: 1
           effect: NoSchedule
@@ -34986,6 +35005,8 @@ components:
           servingConfiguration:
             requestTimeoutSeconds: 1
             initializationTimeoutSeconds: 1
+            responseStartTimeoutSeconds: 1
+            idleTimeoutSeconds: 1
           tolerations:
           - seconds: 1
             effect: NoSchedule

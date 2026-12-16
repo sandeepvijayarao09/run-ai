@@ -365,6 +365,8 @@ defaults:
 | --- | --- | --- | --- |
 | initializationTimeoutSeconds | Specifies the maximum time (in seconds) allowed for a workload to initialize and become ready. If the workload does not start within this time, it will be moved to failed state. | [integer](policy-yaml-reference.md#value-types) | Inference |
 | requestTimeoutSeconds<br/> | Specifies the maximum time (in seconds) allowed to process an end-user request. If no response is returned within this time, the request will be ignored. | [integer](policy-yaml-reference.md#value-types) | Inference |
+| responseStartTimeoutSeconds | Specifies the maximum time (in seconds) to wait for the first byte of a response after a request is received. Must not be larger than requestTimeoutSeconds. | [integer](policy-yaml-reference.md#value-types) | Inference |
+| idleTimeoutSeconds | Specifies the maximum time (in seconds) a response may go without sending any bytes, for example between chunks of a streamed response. Must not be larger than requestTimeoutSeconds. | [integer](policy-yaml-reference.md#value-types) | Inference |
 
 ## Value Types
 

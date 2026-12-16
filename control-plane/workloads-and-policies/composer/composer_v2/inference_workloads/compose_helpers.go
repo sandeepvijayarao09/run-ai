@@ -344,10 +344,40 @@ func (itc *InferenceToKnativeComposer) processServingConfigFields(
 			return nil
 		}
 
+		if err := validateStreamTimeouts(sc); err != nil {
+			return err
+		}
+
 		podMeta := &target.Service.Spec.Template.ObjectMeta
+		revisionSpec := &target.Service.Spec.Template.Spec
 		runner := &composer.StepRunner{}
 		runner.Run(itc.fc.CopyInt(sc.InitializationTimeoutSeconds.Get(), podMeta, initTimeoutToProgressDeadlineAnnotation, nil))
-		runner.Run(itc.fc.CopyInt(sc.RequestTimeoutSeconds.Get(), &target.Service.Spec.Template.Spec.TimeoutSeconds, composer.IntToInt[int64], nil))
+		runner.Run(itc.fc.CopyInt(sc.RequestTimeoutSeconds.Get(), &revisionSpec.TimeoutSeconds, composer.IntToInt[int64], nil))
+		runner.Run(itc.fc.CopyInt(sc.ResponseStartTimeoutSeconds.Get(), &revisionSpec.ResponseStartTimeoutSeconds, composer.IntToInt[int64], nil))
+		runner.Run(itc.fc.CopyInt(sc.IdleTimeoutSeconds.Get(), &revisionSpec.IdleTimeoutSeconds, composer.IntToInt[int64], nil))
 		return runner.Error()
 	}
+}
+
+// validateStreamTimeouts rejects a response-start or idle timeout that is larger
+// than the request timeout, since the request timeout would always fire first.
+func validateStreamTimeouts(sc *workloadsApi.ServingConfiguration) *workloadsApi.Error {
+	requestTimeout := sc.RequestTimeoutSeconds.Get()
+	if requestTimeout == nil {
+		return nil
+	}
+	for _, t := range []struct {
+		name  string
+		value *int32
+	}{
+		{"responseStartTimeoutSeconds", sc.ResponseStartTimeoutSeconds.Get()},
+		{"idleTimeoutSeconds", sc.IdleTimeoutSeconds.Get()},
+	} {
+		if t.value != nil && *t.value > *requestTimeout {
+			return workloadsApi.NewError(http.StatusBadRequest, fmt.Sprintf(
+				"servingConfiguration.%s (%d) must not be larger than servingConfiguration.requestTimeoutSeconds (%d)",
+				t.name, *t.value, *requestTimeout))
+		}
+	}
+	return nil
 }

@@ -16462,6 +16462,18 @@ export interface ServingConfiguration {
      * @memberof ServingConfiguration
      */
     'requestTimeoutSeconds'?: number | null;
+    /**
+     * The maximum time (in seconds) to wait for the first byte of a response after a request is received. Must not be larger than requestTimeoutSeconds.
+     * @type {number}
+     * @memberof ServingConfiguration
+     */
+    'responseStartTimeoutSeconds'?: number | null;
+    /**
+     * The maximum time (in seconds) a response may go without sending any bytes, for example between chunks of a streamed response. Must not be larger than requestTimeoutSeconds.
+     * @type {number}
+     * @memberof ServingConfiguration
+     */
+    'idleTimeoutSeconds'?: number | null;
 }
 /**
  * 
@@ -16494,6 +16506,18 @@ export interface ServingConfigurationRules {
      * @memberof ServingConfigurationRules
      */
     'requestTimeoutSeconds'?: IntegerRules | null;
+    /**
+     *
+     * @type {IntegerRules}
+     * @memberof ServingConfigurationRules
+     */
+    'responseStartTimeoutSeconds'?: IntegerRules | null;
+    /**
+     *
+     * @type {IntegerRules}
+     * @memberof ServingConfigurationRules
+     */
+    'idleTimeoutSeconds'?: IntegerRules | null;
 }
 /**
  * A port for accessing the inference service
